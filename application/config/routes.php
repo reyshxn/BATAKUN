@@ -217,4 +217,5 @@ $route['complaints/tickets/(:any)']     = 'complaints/detail/$1';  // §23 /comp
 
 // Custom Direct Link Sharing (misal: http://domain.batakun.tes/{slug_kustom})
 // Rute catch-all di baris terakhir: jika tidak cocok rute admin di atas, diarahkan ke form publik
+$route['batakun/(:any)']                = 'public_portal/form/$1';
 $route['(:any)']                        = 'public_portal/form/$1';

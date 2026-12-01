@@ -23,9 +23,24 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = (isset($_SERVER['HTTP_HOST']))
-	? (((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . str_replace(basename($_SERVER['SCRIPT_NAME']), '', $_SERVER['SCRIPT_NAME']))
-	: 'http://localhost/form/';
+$btk_is_https = (
+	(!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+	|| (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+	|| (!empty($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443)
+);
+$btk_scheme = $btk_is_https ? 'https' : 'http';
+$btk_host   = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
+$btk_domain_roots = array('batakun.globalbanuaschool.sch.id', 'batakun.gbsnet.id');
+$btk_host_only = strtolower(preg_replace('/:\d+$/', '', $btk_host));
+
+if ($btk_host !== '') {
+	$btk_path = in_array($btk_host_only, $btk_domain_roots, true)
+		? '/'
+		: str_replace(basename($_SERVER['SCRIPT_NAME']), '', $_SERVER['SCRIPT_NAME']);
+	$config['base_url'] = $btk_scheme . '://' . $btk_host . $btk_path;
+} else {
+	$config['base_url'] = 'http://localhost/form/';
+}
 
 /*
 |--------------------------------------------------------------------------
