@@ -1,4 +1,5 @@
 # 🌿 BATAKUN
+
 ### Platform Formulir, Survei, Kuis CBT & Pengaduan Terpadu
 
 <p align="center">
@@ -12,10 +13,16 @@
 </p>
 
 <p align="center">
-  ![PHP](https://img.shields.io/badge/PHP-7.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)
-  ![CodeIgniter](https://img.shields.io/badge/CodeIgniter-3-EF4223?style=flat-square&logo=codeigniter&logoColor=white)
-  ![Database](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?style=flat-square&logo=mysql&logoColor=white)
-  ![License](https://img.shields.io/badge/License-Open%20Source-success?style=flat-square)
+  🌿 <strong>KARYA ANAK BANUA — KALIMANTAN SELATAN</strong>
+  <br>
+  <em>Dari Banua untuk Indonesia.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-7.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/CodeIgniter-3-EF4223?style=for-the-badge&logo=codeigniter&logoColor=white" alt="CodeIgniter">
+  <img src="https://img.shields.io/badge/MySQL-5.7%2B-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Open_Source-Software-success?style=for-the-badge" alt="Open Source">
 </p>
 
 ---
@@ -27,6 +34,18 @@
 Dibangun dengan konsep fleksibilitas dan kemudahan penggunaan, BATAKUN menghadirkan berbagai kebutuhan administrasi dan komunikasi dalam satu ekosistem. Mulai dari pembuatan formulir, survei, kuis, ujian berbasis komputer (*Computer Based Test*), hingga portal pengaduan.
 
 BATAKUN merupakan aplikasi **open-source** berbasis PHP 7.3+ dengan framework CodeIgniter 3 yang dapat dipasang secara mandiri (*self-hosted*) pada server pribadi maupun shared hosting. Seluruh aset frontend tersedia secara lokal sehingga aplikasi tidak bergantung pada CDN eksternal.
+
+### 🌿 Karya Anak Banua — Kalimantan Selatan
+
+BATAKUN merupakan karya anak Banua yang lahir dari semangat kreativitas, inovasi, dan kecintaan terhadap budaya lokal Kalimantan Selatan.
+
+Dikembangkan dengan membawa identitas bahasa Banjar ke dalam dunia teknologi digital, BATAKUN menjadi salah satu wujud bahwa generasi muda daerah mampu berkontribusi dalam menciptakan solusi teknologi yang modern, mandiri, dan bermanfaat.
+
+Berangkat dari Banua, mengangkat bahasa Banjar, dan dikembangkan untuk menjawab kebutuhan digital masa kini.
+
+> *Dari Banua untuk Indonesia. Berkarya dengan identitas lokal, bertumbuh melalui inovasi digital.*
+
+---
 
 ## 🏛️ Filosofi dan Identitas
 
@@ -68,6 +87,7 @@ Keduanya membawa satu semangat yang sama: **membangun komunikasi yang terbuka, m
 ## ✨ Fitur Utama
 
 ### 📝 1. Form Builder Fleksibel
+
 - Lebih dari 27 tipe pertanyaan.
 - Penyusunan formulir secara visual dengan fitur *drag & drop*.
 - Template formulir siap pakai.
@@ -79,12 +99,14 @@ Keduanya membawa satu semangat yang sama: **membangun komunikasi yang terbuka, m
 - Ekspor hasil ke Excel (`.xlsx`), PDF, dan CSV.
 
 ### 📊 2. Survei dan Analitik
+
 - Pengumpulan umpan balik dan data responden.
 - Visualisasi ringkasan hasil dalam bentuk grafik.
 - Pemantauan hasil survei.
 - Analisis tingkat kepuasan dan NPS (*Net Promoter Score*).
 
 ### 💻 3. Kuis dan Ujian Berbasis Komputer (CBT)
+
 - Pengatur waktu (*timer*) ujian.
 - Pengacakan soal.
 - Bank soal terintegrasi.
@@ -95,6 +117,7 @@ Keduanya membawa satu semangat yang sama: **membangun komunikasi yang terbuka, m
 - Pembuatan sertifikat dalam format PDF.
 
 ### 💬 4. BAPADAH — Portal Pengaduan Terpadu
+
 - Dukungan beberapa formulir pengaduan (*multi-form*).
 - Pemilihan formulir utama pada halaman depan.
 - Sistem balasan dua arah.
@@ -104,6 +127,7 @@ Keduanya membawa satu semangat yang sama: **membangun komunikasi yang terbuka, m
 - Manajemen tindak lanjut berdasarkan SLA (*Service Level Agreement*).
 
 ### 🔐 5. Manajemen Pengguna, Akademik, dan Keamanan
+
 - Pengaturan hak akses berbasis peran (*Role-Based Access Control*).
 - Autentikasi dua faktor (2FA TOTP).
 - Persetujuan pendaftaran pengguna.
@@ -112,6 +136,7 @@ Keduanya membawa satu semangat yang sama: **membangun komunikasi yang terbuka, m
 - Pengelolaan mata pelajaran, rombongan belajar, siswa, dan pengguna.
 
 ### 🎨 6. Kustomisasi, Web Installer, dan PWA
+
 - Web Installer Wizard melalui `/install`.
 - Konfigurasi awal aplikasi secara otomatis.
 - Pengaturan identitas dan branding aplikasi.
@@ -188,6 +213,7 @@ http://domain-anda/install
 ```
 
 Web Installer akan membantu proses:
+
 - Pemeriksaan versi PHP dan ekstensi wajib.
 - Pengujian koneksi database.
 - Impor struktur database.
@@ -262,9 +288,11 @@ Penggunaan, distribusi, dan modifikasi aplikasi mengikuti ketentuan lisensi yang
 ---
 
 <p align="center">
-  <strong>BATAKUN × BAPADAH</strong>
+  <strong>🌿 BATAKUN × BAPADAH</strong>
   <br>
   <em>Batakun untuk bertanya, Bapadah untuk menyampaikan.</em>
   <br><br>
-  🌿 <strong>Berakar dari Banua, bertumbuh bersama teknologi.</strong>
+  <strong>Berakar dari Banua, bertumbuh bersama teknologi.</strong>
+  <br>
+  <sub>Karya Anak Banua — Kalimantan Selatan</sub>
 </p>
