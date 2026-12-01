@@ -39,7 +39,7 @@ class Responses extends Admin_Controller {
                  ->from('forms')
                  ->where('deleted_at IS NULL', null, false);
         if ($owner_id !== null) {
-            $this->db->where('created_by', $owner_id)->where('form_type', 'general');
+            $this->db->where('created_by', $owner_id);
         }
         $forms = $this->db->order_by('title', 'ASC')->get()->result_array();
 
@@ -70,9 +70,9 @@ class Responses extends Admin_Controller {
         $tags    = $this->Response_model->get_tags($id);
         $notes   = $this->Response_model->get_notes($id);
         $form    = $this->Form_model->find_by_id($response['form_id']);
-        if (!btk_is_form_admin() && (!$form || (int) $form->created_by !== (int) $this->current_user['id'] || $form->form_type !== 'general')) {
+        if (!btk_is_form_admin() && (!$form || (int) $form->created_by !== (int) $this->current_user['id'])) {
             http_response_code(403);
-            $message = 'Anda hanya dapat melihat rekap respons formulir biasa milik Anda sendiri.';
+            $message = 'Anda hanya dapat melihat rekap respons formulir milik Anda sendiri.';
             include APPPATH . 'views/errors/html/error_403.php';
             exit;
         }
@@ -176,9 +176,9 @@ class Responses extends Admin_Controller {
         if (!$resp) show_404();
         if (!btk_is_form_admin()) {
             $form = $this->Form_model->find_by_id($resp['form_id']);
-            if (!$form || (int) $form->created_by !== (int) $this->current_user['id'] || $form->form_type !== 'general') {
+            if (!$form || (int) $form->created_by !== (int) $this->current_user['id']) {
                 http_response_code(403);
-                $message = 'Anda hanya dapat mengelola respons formulir biasa milik Anda sendiri.';
+                $message = 'Anda hanya dapat mengelola respons formulir milik Anda sendiri.';
                 include APPPATH . 'views/errors/html/error_403.php';
                 exit;
             }
@@ -252,9 +252,9 @@ class Responses extends Admin_Controller {
 
         $form = $this->Form_model->find_by_id($form_id);
         if (!$form) show_404();
-        if (!btk_is_form_admin() && ((int) $form->created_by !== (int) $this->current_user['id'] || $form->form_type !== 'general')) {
+        if (!btk_is_form_admin() && ((int) $form->created_by !== (int) $this->current_user['id'])) {
             http_response_code(403);
-            $message = 'Anda hanya dapat mengekspor respons formulir biasa milik Anda sendiri.';
+            $message = 'Anda hanya dapat mengekspor respons formulir milik Anda sendiri.';
             include APPPATH . 'views/errors/html/error_403.php';
             exit;
         }
@@ -376,7 +376,6 @@ class Responses extends Admin_Controller {
                 ->join('forms f', 'f.id = r.form_id', 'inner')
                 ->where_in('r.id', $ids)
                 ->where('f.created_by', (int) $this->current_user['id'])
-                ->where('f.form_type', 'general')
                 ->get()->result_array();
             $ids = array_map('intval', array_column($owned, 'id'));
             if (empty($ids)) {

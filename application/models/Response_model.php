@@ -184,8 +184,7 @@ class Response_model extends CI_Model {
                  ->where('r.deleted_at IS NULL', null, false);
 
         if ($owner_id !== null) {
-            $this->db->where('f.created_by', (int) $owner_id)
-                     ->where('f.form_type', 'general');
+            $this->db->where('f.created_by', (int) $owner_id);
         }
 
         if ($form_id) {
@@ -224,8 +223,7 @@ class Response_model extends CI_Model {
                  ->where('r.deleted_at IS NULL', null, false);
 
         if ($owner_id !== null) {
-            $this->db->where('f.created_by', (int) $owner_id)
-                     ->where('f.form_type', 'general');
+            $this->db->where('f.created_by', (int) $owner_id);
         }
 
         if ($form_id) {
@@ -371,7 +369,7 @@ class Response_model extends CI_Model {
                  ->join('forms f', 'f.id = r.form_id', 'left')
                  ->where('r.deleted_at IS NOT NULL', null, false);
         if ($owner_id !== null) {
-            $this->db->where('f.created_by', (int) $owner_id)->where('f.form_type', 'general');
+            $this->db->where('f.created_by', (int) $owner_id);
         }
         if ($form_id) {
             $this->db->where('r.form_id', (int)$form_id);
@@ -385,7 +383,7 @@ class Response_model extends CI_Model {
                  ->join('forms f', 'f.id = r.form_id', 'left')
                  ->where('r.deleted_at IS NOT NULL', null, false);
         if ($owner_id !== null) {
-            $this->db->where('f.created_by', (int) $owner_id)->where('f.form_type', 'general');
+            $this->db->where('f.created_by', (int) $owner_id);
         }
         if ($form_id) {
             $this->db->where('r.form_id', (int)$form_id);

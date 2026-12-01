@@ -29,18 +29,16 @@
           <label class="form-label small fw-semibold">Jenis Formulir</label>
           <select name="form_type" class="form-select">
             <?php
-            $types = btk_is_form_admin()
-              ? array(
-                  'general' => 'Formulir Umum',
-                  'survey' => 'Survei',
-                  'quiz' => 'Kuis / Evaluasi',
-                  'complaint' => 'Pengaduan',
-                  'report' => 'Laporan',
-                  'registration' => 'Pendaftaran',
-                  'attendance' => 'Absensi',
-                  'evaluation' => 'Evaluasi',
-                )
-              : array('general' => 'Formulir Umum (Biasa)');
+            $types = array(
+              'general' => 'Formulir Umum',
+              'survey' => 'Survei',
+              'quiz' => 'Kuis / Evaluasi',
+              'complaint' => 'Pengaduan',
+              'report' => 'Laporan',
+              'registration' => 'Pendaftaran',
+              'attendance' => 'Absensi',
+              'evaluation' => 'Evaluasi',
+            );
             foreach ($types as $k => $lbl):
             ?>
               <option value="<?= $k ?>" <?= $default_type === $k ? 'selected' : '' ?>><?= $lbl ?></option>

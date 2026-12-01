@@ -15,18 +15,18 @@ class Dashboard extends Admin_Controller
 
         if (!btk_is_form_admin()) {
             $uid = (int) $this->current_user['id'];
-            $total_forms = (int) $this->db->where('created_by', $uid)->where('form_type', 'general')->where('deleted_at IS NULL', null, false)->count_all_results('forms');
-            $active_forms = (int) $this->db->where('created_by', $uid)->where('form_type', 'general')->where('status', 'published')->where('deleted_at IS NULL', null, false)->count_all_results('forms');
-            $total_responses = (int) $this->db->from('responses r')->join('forms f', 'f.id = r.form_id', 'inner')->where('f.created_by', $uid)->where('f.form_type', 'general')->where('r.deleted_at IS NULL', null, false)->count_all_results();
+            $total_forms = (int) $this->db->where('created_by', $uid)->where('deleted_at IS NULL', null, false)->count_all_results('forms');
+            $active_forms = (int) $this->db->where('created_by', $uid)->where('status', 'published')->where('deleted_at IS NULL', null, false)->count_all_results('forms');
+            $total_responses = (int) $this->db->from('responses r')->join('forms f', 'f.id = r.form_id', 'inner')->where('f.created_by', $uid)->where('r.deleted_at IS NULL', null, false)->count_all_results();
 
             $recent_forms = $this->db->select('f.*, u.name AS creator_name')
                 ->from('forms f')->join('users u', 'u.id = f.created_by', 'left')
-                ->where('f.created_by', $uid)->where('f.form_type', 'general')->where('f.deleted_at IS NULL', null, false)
+                ->where('f.created_by', $uid)->where('f.deleted_at IS NULL', null, false)
                 ->order_by('f.id', 'DESC')->limit(6)->get()->result();
 
             $recent_responses = $this->db->select('r.*, f.title AS form_title')
                 ->from('responses r')->join('forms f', 'f.id = r.form_id', 'inner')
-                ->where('f.created_by', $uid)->where('f.form_type', 'general')->where('r.deleted_at IS NULL', null, false)
+                ->where('f.created_by', $uid)->where('r.deleted_at IS NULL', null, false)
                 ->order_by('r.id', 'DESC')->limit(6)->get()->result();
 
             $this->render('dashboard/index', array(
@@ -42,7 +42,7 @@ class Dashboard extends Admin_Controller
                 'trend' => array(),
                 'form_types' => array(),
                 'complaint_stats' => array(),
-                'quiz_stats' => (object) array('avg_score' => 0),
+                'quiz_stats' => (object) array('avg_score' => 0, 'total_results' => 0, 'passed_count' => 0),
                 'recent_activities' => array(),
                 'recent_responses' => $recent_responses,
                 'recent_forms' => $recent_forms,

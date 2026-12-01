@@ -28,9 +28,6 @@ class Forms extends Admin_Controller
         $offset = ($page - 1) * $limit;
 
         $owner_id = btk_is_form_admin() ? null : (int) $this->current_user['id'];
-        if (!btk_is_form_admin()) {
-            $type = 'general';
-        }
 
         $total = $this->Form_model->count_all($search, $type, $status, $owner_id);
         $forms = $this->Form_model->get_paginated($search, $type, $status, $limit, $offset, $owner_id);
@@ -64,10 +61,7 @@ class Forms extends Admin_Controller
             $start_at = trim((string) $this->input->post('publish_start_at', true));
             $end_at = trim((string) $this->input->post('publish_end_at', true));
             $preset = trim((string) $this->input->post('preset_template', true));
-            $form_type = btk_is_form_admin() ? $this->input->post('form_type', true) : 'general';
-            if (!btk_is_form_admin() && $preset !== '' && $preset !== 'event_registration' && $preset !== 'meeting_attendance') {
-                $preset = '';
-            }
+            $form_type = $this->input->post('form_type', true) ?: 'general';
 
             $form_id = $this->Form_model->create_form(array(
                 'title' => $this->input->post('title', true),
@@ -118,9 +112,9 @@ class Forms extends Admin_Controller
     {
         if (!$form) show_404();
         if (!btk_is_form_admin()) {
-            if ((int) $form->created_by !== (int) $this->current_user['id'] || $form->form_type !== 'general') {
+            if ((int) $form->created_by !== (int) $this->current_user['id']) {
                 http_response_code(403);
-                $message = 'Anda hanya dapat mengelola formulir biasa milik Anda sendiri.';
+                $message = 'Anda hanya dapat mengelola formulir milik Anda sendiri.';
                 include APPPATH . 'views/errors/html/error_403.php';
                 exit;
             }
@@ -389,7 +383,7 @@ class Forms extends Admin_Controller
         }
 
         if (!btk_is_form_admin()) {
-            $owned = $this->db->select('id')->where_in('id', $ids)->where('created_by', (int) $this->current_user['id'])->where('form_type', 'general')->get('forms')->result_array();
+            $owned = $this->db->select('id')->where_in('id', $ids)->where('created_by', (int) $this->current_user['id'])->get('forms')->result_array();
             $ids = array_map('intval', array_column($owned, 'id'));
             if (empty($ids)) {
                 $this->session->set_flashdata('error', 'Tidak ada formulir milik Anda yang dipilih.');

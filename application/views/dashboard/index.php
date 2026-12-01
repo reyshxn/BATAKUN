@@ -128,7 +128,7 @@
       </div>
     </div>
   </div>
-  <?php if (btk_cbt_enabled()): ?>
+  <?php if (btk_cbt_enabled() && btk_is_form_admin()): ?>
   <div class="col-lg-6">
     <div class="card btk-card h-100">
       <div class="card-header bg-transparent border-0 pt-3 pb-0">
@@ -136,8 +136,8 @@
       </div>
       <div class="card-body d-flex flex-column justify-content-center">
         <?php
-        $total_res = (int) $quiz_stats->total_results;
-        $passed = (int) $quiz_stats->passed_count;
+        $total_res = isset($quiz_stats->total_results) ? (int) $quiz_stats->total_results : 0;
+        $passed = isset($quiz_stats->passed_count) ? (int) $quiz_stats->passed_count : 0;
         $pass_rate = $total_res > 0 ? round(($passed / $total_res) * 100, 1) : 0;
         ?>
         <div class="row text-center g-3">
