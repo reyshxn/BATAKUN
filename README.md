@@ -2,7 +2,7 @@
 <p align="center">
   <img src="Cuplikan layar 2026-12-02 013947.png" width="100%">
 </p>
-**BATAKUN** adalah aplikasi web *open-source* berbasis **PHP 7.3+ (CodeIgniter 3)** yang dapat di-install dan dijalankan secara mandiri (*self-hosted*) di server sendiri maupun shared hosting. Seluruh aset frontend berjalan 100% lokal tanpa bergantung pada CDN eksternal.
+BATAKUN adalah aplikasi web open-source berbasis PHP 7.3+ (CodeIgniter 3) yang dapat di-install dan dijalankan secara mandiri (self-hosted) di server sendiri maupun shared hosting. Seluruh aset frontend berjalan 100% lokal tanpa bergantung pada CDN eksternal.
 
 ---
 
