@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Lindungi direktori dan file sensitif dari akses langsung HTTP
+    RewriteRule ^application/third_party/summernote(/.*)?$ - [L]
+RewriteRule ^(application|system|database|documentation)(/.*)?$ - [F,L]
+    RewriteRule ^(\.git|\.env|composer\.json|composer\.lock|readme\.rst|license\.txt)$ - [F,L]
+
+    # Clean URLs CodeIgniter 3
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 /index.php
+</IfModule>
+
+Options -Indexes
+

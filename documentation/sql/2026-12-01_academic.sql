@@ -1,0 +1,50 @@
+-- BATAKUN — Data Akademik (rombel, mata pelajaran, akun siswa)
+-- Diterapkan pada batakun_db, 2026-12-01. Aman dijalankan ulang (IF NOT EXISTS).
+
+CREATE TABLE IF NOT EXISTS rombels (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  tingkat VARCHAR(30) NULL,
+  tahun_ajaran VARCHAR(30) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS mata_pelajaran (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(150) NOT NULL,
+  kode VARCHAR(30) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS quiz_assignments (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  quiz_id BIGINT UNSIGNED NOT NULL,
+  rombel_id INT UNSIGNED NULL,
+  mata_pelajaran_id INT UNSIGNED NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_qa_quiz (quiz_id),
+  KEY idx_qa_rombel (rombel_id),
+  KEY idx_qa_mp (mata_pelajaran_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS kelas VARCHAR(50) NULL,
+  ADD COLUMN IF NOT EXISTS no_absen VARCHAR(20) NULL,
+  ADD COLUMN IF NOT EXISTS nisn VARCHAR(30) NULL,
+  ADD COLUMN IF NOT EXISTS nomor_peserta VARCHAR(30) NULL,
+  ADD COLUMN IF NOT EXISTS rombel_id INT UNSIGNED NULL;
+
+ALTER TABLE quizzes
+  ADD COLUMN IF NOT EXISTS rombel_id INT UNSIGNED NULL,
+  ADD COLUMN IF NOT EXISTS mata_pelajaran_id INT UNSIGNED NULL;
+
+ALTER TABLE quiz_sessions
+  ADD COLUMN IF NOT EXISTS participant_class VARCHAR(50) NULL,
+  ADD COLUMN IF NOT EXISTS participant_absen VARCHAR(20) NULL,
+  ADD COLUMN IF NOT EXISTS participant_nisn VARCHAR(30) NULL,
+  ADD COLUMN IF NOT EXISTS participant_no_peserta VARCHAR(30) NULL;
+
+INSERT INTO roles (name, slug, description)
+SELECT 'Siswa', 'student', 'Siswa/rombel'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM roles WHERE slug = 'student');
