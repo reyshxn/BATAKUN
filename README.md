@@ -1,3 +1,4 @@
+
 # 🌿 BATAKUN
 
 ### Platform Formulir, Survei, Kuis CBT & Pengaduan Terpadu
@@ -24,6 +25,38 @@
   <img src="https://img.shields.io/badge/MySQL-5.7%2B-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Open_Source-Software-success?style=for-the-badge" alt="Open Source">
 </p>
+
+---
+
+## 🌐 Live Demo — Coba BATAKUN
+
+<p align="center">
+  <a href="https://demo-batakun-rey.ifree.page/">
+    <img src="https://img.shields.io/badge/🚀_COBA_BATAKUN-LIVE_DEMO-198754?style=for-the-badge" alt="Live Demo BATAKUN">
+  </a>
+</p>
+
+<p align="center">
+  <strong>Jelajahi dan coba langsung berbagai fitur BATAKUN!</strong>
+  <br>
+  Demo aplikasi tersedia secara online dan dapat diakses melalui browser.
+  <br><br>
+  <a href="https://demo-batakun-rey.ifree.page/">
+    <strong>🌿 Buka Demo BATAKUN</strong>
+  </a>
+</p>
+
+### 🔑 Kredensial Login Demo
+
+Gunakan akun berikut untuk mencoba aplikasi:
+
+| Informasi | Kredensial |
+|---|---|
+| Username | `superadmin` |
+| Password | `Batakun@2026!` |
+| Hak Akses | Super Administrator |
+
+> **Catatan:** Akun di atas merupakan akun khusus lingkungan demo. Jangan memasukkan data pribadi, informasi sensitif, atau data penting ke dalam aplikasi demo.
 
 ---
 
