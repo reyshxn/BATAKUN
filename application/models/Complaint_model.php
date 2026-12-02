@@ -430,9 +430,67 @@ class Complaint_model extends CI_Model {
     }
 
     /**
+     * Ensure all 4 KINDAI bullying categories exist in complaint_categories.
+     */
+    public function ensure_kindai_categories() {
+        static $checked = false;
+        if ($checked) {
+            return;
+        }
+        $checked = true;
+
+        $defaults = array(
+            array(
+                'name'        => 'Perundungan Fisik (KINDAI)',
+                'slug'        => 'perundungan-fisik-kindai',
+                'description' => 'Laporan tindakan perundungan fisik di lingkungan sekolah',
+            ),
+            array(
+                'name'        => 'Perundungan Verbal (KINDAI)',
+                'slug'        => 'perundungan-verbal-kindai',
+                'description' => 'Laporan ejekan, hinaan, ancaman, atau perundungan verbal',
+            ),
+            array(
+                'name'        => 'Perundungan Sosial (KINDAI)',
+                'slug'        => 'perundungan-sosial-kindai',
+                'description' => 'Laporan pengucilan, rumor, atau perundungan relasional/sosial',
+            ),
+            array(
+                'name'        => 'Perundungan Siber (KINDAI)',
+                'slug'        => 'perundungan-siber-kindai',
+                'description' => 'Laporan perundungan melalui media sosial, chat, atau platform digital',
+            ),
+        );
+
+        $existing = $this->db->get('complaint_categories')->result_array();
+        $by_name = array();
+        foreach ($existing as $row) {
+            $by_name[strtolower(trim($row['name']))] = $row;
+        }
+
+        foreach ($defaults as $item) {
+            $key = strtolower($item['name']);
+            if (isset($by_name[$key])) {
+                if (empty($by_name[$key]['slug'])) {
+                    $this->db->where('id', (int) $by_name[$key]['id'])->update('complaint_categories', array('slug' => $item['slug']));
+                }
+                continue;
+            }
+            $this->db->insert('complaint_categories', array(
+                'name'        => $item['name'],
+                'slug'        => $item['slug'],
+                'description' => $item['description'],
+                'is_active'   => 1,
+                'created_at'  => date('Y-m-d H:i:s'),
+            ));
+        }
+    }
+
+    /**
      * Get active categories.
      */
     public function get_categories() {
+        $this->ensure_kindai_categories();
         return $this->db->where('is_active', 1)
                         ->order_by('name', 'ASC')
                         ->get('complaint_categories')->result_array();

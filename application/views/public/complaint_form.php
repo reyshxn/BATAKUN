@@ -172,7 +172,27 @@ $is_kindai_ui = !empty($cfg['is_kindai_preset']);
 
       <!-- Complaint Details -->
       <div class="row g-3 mb-3">
-        <?php if (!$is_kindai_ui): ?>
+        <?php if ($is_kindai_ui): ?>
+        <?php
+          $kindai_cats = array_values(array_filter($categories, function ($cat) {
+              return stripos($cat['name'], 'KINDAI') !== false || stripos($cat['name'], 'Perundungan') !== false;
+          }));
+          if (empty($kindai_cats)) {
+              $kindai_cats = $categories;
+          }
+        ?>
+        <div class="col-12" id="kategori">
+          <label class="form-label small fw-semibold">Jenis Perundungan <span class="text-danger">*</span></label>
+          <select name="category_id" class="form-select form-select-sm" required>
+            <option value="">-- Pilih Jenis Perundungan --</option>
+            <?php foreach ($kindai_cats as $cat): ?>
+            <option value="<?= $cat['id'] ?>" <?= ($old['category_id'] ?? '') == $cat['id'] ? 'selected' : '' ?>>
+              <?= e($cat['name']) ?>
+            </option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        <?php else: ?>
         <div class="<?= !empty($cfg['show_priority']) ? 'col-md-8' : 'col-12' ?>" id="kategori">
           <label class="form-label small fw-semibold">Kategori Pengaduan <span class="text-danger">*</span></label>
           <select name="category_id" class="form-select form-select-sm" required>
