@@ -40,7 +40,7 @@
 </p>
 
 <p align="center">
-  **Jelajahi BATAKUN secara langsung tanpa perlu melakukan instalasi!**
+  Jelajahi BATAKUN secara langsung tanpa perlu melakukan instalasi!
   <br>
   Coba berbagai fitur formulir, survei, kuis CBT, dan portal pengaduan.
   <br><br>
