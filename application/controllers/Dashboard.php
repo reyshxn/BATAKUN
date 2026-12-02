@@ -39,7 +39,7 @@ class Dashboard extends Admin_Controller
                     'open_complaints' => 0, 'resolved_complaints' => 0, 'total_reports' => 0,
                     'total_quizzes' => 0, 'total_exam_participants' => 0,
                 ),
-                'trend' => array(),
+                'trend' => array('labels' => array(), 'responses' => array(), 'visitors' => array()),
                 'form_types' => array(),
                 'complaint_stats' => array(),
                 'quiz_stats' => (object) array('avg_score' => 0, 'total_results' => 0, 'passed_count' => 0),

@@ -23,6 +23,9 @@ if (!function_exists('btk_has_role')) {
         if (!is_array($roles)) {
             return false;
         }
+        if (is_array($role_slug)) {
+            return count(array_intersect($role_slug, $roles)) > 0;
+        }
         return in_array($role_slug, $roles, true);
     }
 }

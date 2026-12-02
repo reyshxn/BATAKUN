@@ -40,7 +40,8 @@
       </div>
     <?php endif; ?>
 
-    <?= form_open('login') ?>
+    <form action="" method="post" accept-charset="utf-8">
+      <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
       <div class="mb-3">
         <label class="form-label small fw-semibold">Username atau Email</label>
         <div class="input-group">
@@ -60,7 +61,7 @@
       <button type="submit" class="btn btn-btk-primary w-100 py-2 fw-semibold rounded-3">
         <i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Platform
       </button>
-    <?= form_close() ?>
+    </form>
 
     <div class="text-center mt-3 small">
       Belum punya akun? <a href="<?= site_url('register') ?>">Daftar akun</a>

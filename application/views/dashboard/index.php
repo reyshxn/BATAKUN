@@ -253,11 +253,11 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(trendCtx, {
       type: 'line',
       data: {
-        labels: <?= json_encode($trend['labels']) ?>,
+        labels: <?= json_encode(isset($trend['labels']) ? $trend['labels'] : array()) ?>,
         datasets: [
           {
             label: 'Respons',
-            data: <?= json_encode($trend['responses']) ?>,
+            data: <?= json_encode(isset($trend['responses']) ? $trend['responses'] : array()) ?>,
             borderColor: '#344E41',
             backgroundColor: 'rgba(163, 177, 138, 0.25)',
             fill: true,
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
           },
           {
             label: 'Pengunjung',
-            data: <?= json_encode($trend['visitors']) ?>,
+            data: <?= json_encode(isset($trend['visitors']) ? $trend['visitors'] : array()) ?>,
             borderColor: '#5885B5',
             backgroundColor: 'rgba(88, 133, 181, 0.18)',
             fill: true,

@@ -24,8 +24,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |
 */
 $btk_is_https = (
-	(!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-	|| (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+	(!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off')
+	|| (!empty($_SERVER['REQUEST_SCHEME']) && strtolower($_SERVER['REQUEST_SCHEME']) === 'https')
+	|| (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+	|| (!empty($_SERVER['HTTP_X_FORWARDED_SSL']) && strtolower($_SERVER['HTTP_X_FORWARDED_SSL']) === 'on')
+	|| (!empty($_SERVER['HTTP_CF_VISITOR']) && strpos($_SERVER['HTTP_CF_VISITOR'], '"https"') !== false)
+	|| (!empty($_SERVER['HTTP_ORIGIN']) && stripos($_SERVER['HTTP_ORIGIN'], 'https://') === 0)
 	|| (!empty($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443)
 );
 $btk_scheme = $btk_is_https ? 'https' : 'http';
