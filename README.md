@@ -4,7 +4,10 @@
 ### Platform Formulir, Survei, Kuis CBT & Pengaduan Terpadu
 
 <p align="center">
-  <img src="Cuplikan layar 2026-12-02 013947.png" width="100%" alt="BATAKUN Application Preview">
+  <a href="https://demo-batakun-rey.ifree.page/">
+    <img src="Cuplikan layar 2026-12-02 013947.png" width="100%" alt="Klik untuk mencoba BATAKUN Live Demo">
+  </a>
+  <em>Klik gambar untuk membuka aplikasi BATAKUN.</em>
 </p>
 
 <p align="center">
@@ -32,23 +35,21 @@
 
 <p align="center">
   <a href="https://demo-batakun-rey.ifree.page/">
-    <img src="https://img.shields.io/badge/🚀_COBA_BATAKUN-LIVE_DEMO-198754?style=for-the-badge" alt="Live Demo BATAKUN">
+    <img src="https://img.shields.io/badge/🚀_BUKA_BATAKUN-LIVE_DEMO-198754?style=for-the-badge" alt="Buka Live Demo">
   </a>
 </p>
 
 <p align="center">
-  <strong>Jelajahi dan coba langsung berbagai fitur BATAKUN!</strong>
+  **Jelajahi BATAKUN secara langsung tanpa perlu melakukan instalasi!**
   <br>
-  Demo aplikasi tersedia secara online dan dapat diakses melalui browser.
+  Coba berbagai fitur formulir, survei, kuis CBT, dan portal pengaduan.
   <br><br>
   <a href="https://demo-batakun-rey.ifree.page/">
-    <strong>🌿 Buka Demo BATAKUN</strong>
+    https://demo-batakun-rey.ifree.page/
   </a>
 </p>
 
 ### 🔑 Kredensial Login Demo
-
-Gunakan akun berikut untuk mencoba aplikasi:
 
 | Informasi | Kredensial |
 |---|---|
@@ -56,7 +57,7 @@ Gunakan akun berikut untuk mencoba aplikasi:
 | Password | `Batakun@2026!` |
 | Hak Akses | Super Administrator |
 
-> **Catatan:** Akun di atas merupakan akun khusus lingkungan demo. Jangan memasukkan data pribadi, informasi sensitif, atau data penting ke dalam aplikasi demo.
+> **Catatan:** Akun tersebut merupakan akun khusus lingkungan demo. Jangan memasukkan data pribadi atau informasi sensitif ke dalam aplikasi demo.
 
 ---
 
